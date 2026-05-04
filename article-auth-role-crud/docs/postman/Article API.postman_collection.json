@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Article API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Article API - create article happy path",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer user-admin-1" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://localhost:3000/articles", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["articles"] },
+        "body": { "mode": "raw", "raw": "{\"title\":\"Intro to NestJS pipeline\",\"content\":\"Request lifecycle\",\"tag\":\"nest\"}" }
+      }
+    },
+    {
+      "name": "Article API - missing token",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://localhost:3000/articles", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["articles"] },
+        "body": { "mode": "raw", "raw": "{\"title\":\"Should fail\",\"content\":\"no auth\"}" }
+      }
+    },
+    {
+      "name": "Article API - member forbidden delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer user-member-42" }
+        ],
+        "url": { "raw": "http://localhost:3000/articles/1", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["articles", "1"] }
+      }
+    },
+    {
+      "name": "Article API - empty tag",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:3000/articles?tag=%20", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["articles"], "query": [{ "key": "tag", "value": "%20" }] }
+      }
+    }
+  ]
+}
